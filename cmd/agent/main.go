@@ -26,7 +26,12 @@ func main() {
 	in := bufio.NewScanner(os.Stdin)
 	for fmt.Print("\n> "); in.Scan(); fmt.Print("\n> ") {
 		history, err = agent.Run(ctx, client, in.Text(), history, agent.Callbacks{
-			OnToken: func(s string) { fmt.Print(s) },
+			OnToken:    func(s string) { fmt.Print(s) },
+			OnComplete: func(full string) { fmt.Printf("\n[done, %d chars]", len(full)) },
+			OnToolCallStart: func(name string, args map[string]any) {
+				fmt.Printf("\n[tool call: %s %v]\n", name, args)
+			},
+			OnToolCallEnd: func(name, result string) { fmt.Printf("[tool result: %s]\n", result) },
 		})
 		if err != nil {
 			fmt.Println("\nerror:", err)
