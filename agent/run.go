@@ -25,7 +25,8 @@ func streamTurn(ctx context.Context, client *genai.Client, history []*genai.Cont
 		// The system prompt is not part of history. LLM takes it separately in the config.
 		SystemInstruction: genai.NewContentFromText(SystemPrompt, genai.RoleUser),
 		// The tool "menu": what the LLM is allowed to ask us to run.
-		Tools: toolDeclarations(),
+		Tools:      toolDeclarations(),
+		ToolConfig: &genai.ToolConfig{},
 	}
 
 	var parts []*genai.Part

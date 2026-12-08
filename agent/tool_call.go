@@ -15,7 +15,7 @@ var Tools = map[string]Tool{
 	"get_current_date_time": {
 		Declaration: &genai.FunctionDeclaration{
 			Name:        "get_current_date_time",
-			Description: "use this tool when you need to know the current date and time",
+			Description: "use this tool when you need to know the current date and time, use it whenever you need to know the time or date or both for any task needed this.",
 		},
 		Execute: func(args map[string]any) string {
 			return time.Now().Format(time.RFC1123)
